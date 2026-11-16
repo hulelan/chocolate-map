@@ -21,7 +21,7 @@ URL parameters: `?bar=<id>` opens a bar (on the map, it puts that bar and its fa
 
 ## Flavour map (`flavour-map.html`)
 
-Bars placed on a flavour map laid out after the IICCT Flavour Projection map (four quadrants around Chocolatey), from their printed or published tasting notes (`Tasting notes (EN)`). The words that count as each point are `NODES` in the page. Click a point or a quadrant name to list the bars; `?bar=<id>` shows one bar's notes. `wheel.html`, the old tasting wheel, now redirects here.
+Bars placed on a flavour map laid out after the IICCT Flavour Projection map (four quadrants around Chocolatey), from their printed or published tasting notes (`Tasting notes (EN)`). The words that count as each point are `NODES` in the page. Click a point or a quadrant name to list the bars, and a bar in the list to show it on the map (its "Open in Collection" link goes to the table); `?bar=<id>` shows one bar's notes. `wheel.html`, the old tasting wheel, now redirects here.
 
 ## Makers (`makers.html`)
 
@@ -39,7 +39,7 @@ The favorite makers are `FAVORITE_BRANDS` in `index.html` and `flavour-map.html`
 
 ## Bars tried once
 
-Bars I tasted once but don't own (the IICCT Level 2 course kit) are in `~/Desktop/chocolate_tasting/tried_once.json`, with the same fields as the spreadsheet plus `Course sample` and `Course notes`; their photos (maker or shop product photos, see `Photo source`) are in `~/Desktop/chocolate_tasting/tried_once_photos/<slug>/`. The build adds them with `"Status": "Tried once"`; the pages label them and have a "Tried once" filter.
+Bars I tasted once but don't own (the IICCT Level 2 course kit) are in `~/Desktop/chocolate_tasting/tried_once.json`, with the same fields as the spreadsheet plus `Course sample` and `Course notes`; their photos (maker or shop product photos, see `Photo source`) are in `~/Desktop/chocolate_tasting/tried_once_photos/<slug>/`. The build adds them with `"Status": "Tried once"` (0 copies owned); the pages list them like any other bar, with no separate category.
 
 My own IICCT profiles of these bars (exported from Seventy%) live in `~/Desktop/chocolate_tasting/seventy_profiles/`: `profiles.json` holds, per kit number, the name, batch, my score, the class average, and the flavour and off-flavour points with intensity 1–5 (read off the profile charts). `apply.py` merges them into `tried_once.json` as `My profile`, `My off-flavours`, `My score`, `Group score`, `IICCT kit no.` and `Batch / best before`. `profile.js` draws them the way Seventy% does (flavour map above the defect map, blob area doubling per intensity step); the Collection detail panel and the Flavour Map show the chart, and the Flavour Map places these bars by my profile instead of the maker's notes.
 

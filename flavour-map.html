@@ -85,8 +85,6 @@
       <div class="seg" id="show">
         <button data-v="all" class="on">All</button>
         <button data-v="fav" title="Favorite makers: Castronovo, Domori, Idilio, Qantu, Spinnaker">&#9733; Favorites</button>
-        <button data-v="owned">In my collection</button>
-        <button data-v="tried">Tried once</button>
       </div>
       <svg id="map" viewBox="0 0 1460 1040"></svg>
       <div class="credit">Layout after the IICCT Flavour Projection map. Bars are placed from the tasting notes their makers print or publish; bars I tried in the course, from my own IICCT profile.</div>
@@ -185,8 +183,7 @@
     // selected is { node: i } or { quad: q }
 
     function shown() {
-      return bars.filter(b => showMode === 'all' || (showMode === 'fav' && isFav(b.r)) ||
-        (showMode === 'tried' && isTried(b.r)) || (showMode === 'owned' && !isTried(b.r)));
+      return bars.filter(b => showMode === 'all' || (showMode === 'fav' && isFav(b.r)));
     }
     const inSel = (b, sel) => sel.node != null ? b.notes.has(sel.node) : [...b.notes].some(i => NODES[i][1] === sel.quad);
     function barsFor(sel) {
@@ -249,13 +246,15 @@
 
     /* ---------- Side panel ---------- */
     const noteNames = b => [...b.notes].sort((x, y) => x - y).map(i => NODES[i][0]);
-    const triedTag = r => isTried(r) ? '<span class="tried" title="' + esc(r['Course sample'] || '') + '">tried once</span>' : '';
-    function barCard(b, highlight) {
+    const triedTag = r => '';
+    // A click on a card shows that bar on the map (same as "Show on Flavour Map"); the link opens it in the Collection
+    function barCard(b, highlight, k) {
       const r = b.r;
-      return '<a class="bar' + (isFav(r) ? ' fav' : '') + '" href="./?bar=' + encodeURIComponent(r.id) + '">' +
+      return '<div class="bar pick' + (isFav(r) ? ' fav' : '') + '" data-k="' + k + '">' +
         (r.photos && r.photos[0] ? '<img loading="lazy" alt="" src="collection/thumb/' + encodeURIComponent(r.photos[0]) + '"/>' : '') +
         '<span><b>' + esc(r['Bar name']) + '</b>' + triedTag(r) + '<div class="m">' + esc([r['Brand'], r['Cacao %'] ? r['Cacao %'] + '%' : '', b.copies > 1 ? b.copies + ' copies' : ''].filter(Boolean).join(' · ')) + '</div>' +
-        '<div class="n">' + noteNames(b).map(n => n === highlight ? '<b>' + esc(n) + '</b>' : esc(n)).join(', ') + '</div></span></a>';
+        '<div class="n">' + noteNames(b).map(n => n === highlight ? '<b>' + esc(n) + '</b>' : esc(n)).join(', ') + '</div>' +
+        '<a class="open" href="./?bar=' + encodeURIComponent(r.id) + '">Open in Collection</a></span></div>';
     }
     // Shared points count for more when they are rare; sharing only a quadrant counts a little
     function relatedTo(anchor) {
@@ -301,13 +300,19 @@
     }
     function renderSide() {
       const side = $('side');
-      const foot = '<div class="foot">Only includes bars with tasting notes printed on the wrapper; for bars I tried once in the course, my own IICCT profile (blob size = intensity 1–5). Notes with no point on the map are left out.</div>';
+      const foot = '<div class="foot">Only includes bars with tasting notes printed on the wrapper; for the IICCT course-kit bars, my own IICCT profile (blob size = intensity 1–5). Notes with no point on the map are left out.</div>';
       if (focusBar) { renderRelated(side, foot); return; }
       const list = barsFor(selected).sort((x, y) => y.copies - x.copies || x.r['Brand'].localeCompare(y.r['Brand']));
       const title = selName() || 'All flavours';
       side.innerHTML = '<h2>' + esc(title) + '</h2>' +
         '<div class="sub">' + list.length + (list.length === 1 ? ' bar' : ' bars') + '</div>' +
-        list.map(b => barCard(b, selected && selected.node != null ? title : null)).join('') + foot;
+        list.map((b, k) => barCard(b, selected && selected.node != null ? title : null, k)).join('') + foot;
+      side.querySelectorAll('.pick').forEach(el => el.onclick = e => {
+        if (e.target.closest('a')) return;
+        focusBar = list[+el.dataset.k]; previewBar = null; syncUrl(); render();
+        side.scrollTop = 0;
+        if (matchMedia('(max-width: 900px)').matches) document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     function render() { drawMap(); renderSide(); }
