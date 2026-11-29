@@ -29,7 +29,7 @@ A bubble-and-line graph of what the IICCT Level 2 course said about chocolate ma
 
 ## Favorites and black and white
 
-The favorite makers are `FAVORITE_BRANDS` in `index.html` and `flavour-map.html`. The black-and-white version is `bw.css`, switched by `theme.js` and remembered per browser (`?bw=1` forces it). It changes the page around the map and the wheel, which both stay in colour.
+The favorite makers are `FAVORITE_BRANDS` (★) and favorite single bars `FAVORITE_BARS` (♥) in `index.html` and `flavour-map.html`. When a bar has several copies, the first one in the spreadsheet supplies the photos shown by default. The black-and-white version is `bw.css`, switched by `theme.js` and remembered per browser (`?bw=1` forces it). It changes the page around the map and the wheel, which both stay in colour.
 
 ## Updating the collection
 

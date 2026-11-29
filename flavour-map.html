@@ -97,7 +97,11 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = id => document.getElementById(id);
     const FAVORITE_BRANDS = new Set(['Castronovo Chocolate', 'Domori', 'Idilio Origins', 'Qantu', 'Spinnaker Chocolate']);
-    const isFav = r => FAVORITE_BRANDS.has(r['Brand']);
+    const isFav = r => FAVORITE_BRANDS.has(r['Brand']) || isFavBar(r);
+    // Favorite bars (Brand|Bar name), marked with a heart; their makers needn't be favorites
+    const FAVORITE_BARS = new Set(['Spinnaker Chocolate|70% Tanzania']);
+    const isFavBar = r => FAVORITE_BARS.has(r['Brand'] + '|' + r['Bar name']);
+
     const isTried = r => r['Status'] === 'Tried once';
 
     // [name, background, label colour, label x, label y, anchor]; index 4 is the centre
@@ -252,7 +256,7 @@
       const r = b.r;
       return '<div class="bar pick' + (isFav(r) ? ' fav' : '') + '" data-k="' + k + '">' +
         (r.photos && r.photos[0] ? '<img loading="lazy" alt="" src="collection/thumb/' + encodeURIComponent(r.photos[0]) + '"/>' : '') +
-        '<span><b>' + esc(r['Bar name']) + '</b>' + triedTag(r) + '<div class="m">' + esc([r['Brand'], r['Cacao %'] ? r['Cacao %'] + '%' : '', b.copies > 1 ? b.copies + ' copies' : ''].filter(Boolean).join(' · ')) + '</div>' +
+        '<span><b>' + esc(r['Bar name']) + (isFavBar(r) ? ' \u2665' : '') + '</b>' + triedTag(r) + '<div class="m">' + esc([r['Brand'], r['Cacao %'] ? r['Cacao %'] + '%' : '', b.copies > 1 ? b.copies + ' copies' : ''].filter(Boolean).join(' · ')) + '</div>' +
         '<div class="n">' + noteNames(b).map(n => n === highlight ? '<b>' + esc(n) + '</b>' : esc(n)).join(', ') + '</div>' +
         '<a class="open" href="./?bar=' + encodeURIComponent(r.id) + '">Open in Collection</a></span></div>';
     }

@@ -131,7 +131,11 @@
     const $ = id => document.getElementById(id);
     const COL_KEY = 'chocolate-collection-cols-v4';
     const FAVORITE_BRANDS = new Set(['Castronovo Chocolate', 'Domori', 'Idilio Origins', 'Qantu', 'Spinnaker Chocolate']);
-    const isFav = r => FAVORITE_BRANDS.has(r['Brand']);
+    const isFav = r => FAVORITE_BRANDS.has(r['Brand']) || isFavBar(r);
+    // Favorite bars (Brand|Bar name), marked with a heart; their makers needn't be favorites
+    const FAVORITE_BARS = new Set(['Spinnaker Chocolate|70% Tanzania']);
+    const isFavBar = r => FAVORITE_BARS.has(r['Brand'] + '|' + r['Bar name']);
+
     const isTried = r => r['Status'] === 'Tried once';   // tasted once (course kit), not in the collection
 
     // [field, label, default-visible, kind]
@@ -189,7 +193,7 @@
     function val(r, key) {
       if (key === '_count') return r._count;
       if (key === '_photo') return '';
-      if (key === '_fav') return isFav(r) ? '\u2605' : '';
+      if (key === '_fav') return (FAVORITE_BRANDS.has(r['Brand']) ? '\u2605' : '') + (isFavBar(r) ? '\u2665' : '');
       return r[key] ?? '';
     }
     function numeric(v) { const m = String(v).match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : NaN; }
@@ -366,7 +370,7 @@
         '<p>' + (r.lat != null ? '<a class="btn" href="map.html?bar=' + encodeURIComponent(r.id) + '">Show origin on map</a> ' : '') +
         (r['Tasting notes (EN)'] || (r['My profile'] || []).length ? '<a class="btn" href="flavour-map.html?bar=' + encodeURIComponent(r.id) + '">Show on Flavour Map</a>' : '') + '</p>' +
         '<dl></dl>';
-      p.querySelector('h2').textContent = r['Bar name'];
+      p.querySelector('h2').textContent = r['Bar name'] + (isFavBar(r) ? ' \u2665' : '');
       p.querySelector('.sub').textContent = [r['Brand'], r['Cacao %'] ? r['Cacao %'] + '%' : '', r['Chocolate type'], r.place].filter(Boolean).join(' · ');
       p.querySelectorAll('.copies a').forEach(a => a.onclick = () => openDetail(a.dataset.id));
       const ph = p.querySelector('.photos');
