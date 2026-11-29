@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chocolate Collection</title>
+  <title>Cacao Map — Collection</title>
   <script src="theme.js"></script>
   <script src="profile.js"></script>
   <style>
@@ -105,7 +105,7 @@
   <header class="site-bar">
     <div class="site-name">Cacao Map</div>
     <button class="site-btn" data-theme-toggle>Black &amp; white</button>
-    <nav class="site-nav"><a class="site-btn on" href="./" aria-current="page">Collection</a><a class="site-btn" href="map.html">Map</a><a class="site-btn" href="flavour-map.html">Flavour Map</a><a class="site-btn" href="makers.html">Makers</a></nav>
+    <nav class="site-nav"><a class="site-btn on" href="./" aria-current="page">Collection</a><a class="site-btn" href="map.html">Map</a><a class="site-btn" href="flavour-map.html">Flavor Profile</a><a class="site-btn" href="makers.html">Wiki</a></nav>
   </header>
   <div class="controls">
     <div class="seg" id="fav">
@@ -368,7 +368,7 @@
           copies.map((c, i) => '<a data-id="' + esc(c.id) + '"' + (c.id === r.id ? ' class="cur"' : '') + '>copy ' + (i + 1) + '</a>').join('') + '</div>' : '') +
         '<div class="photos"></div>' + profileBlock(r) +
         '<p>' + (r.lat != null ? '<a class="btn" href="map.html?bar=' + encodeURIComponent(r.id) + '">Show origin on map</a> ' : '') +
-        (r['Tasting notes (EN)'] || (r['My profile'] || []).length ? '<a class="btn" href="flavour-map.html?bar=' + encodeURIComponent(r.id) + '">Show on Flavour Map</a>' : '') + '</p>' +
+        (r['Tasting notes (EN)'] || (r['My profile'] || []).length ? '<a class="btn" href="flavour-map.html?bar=' + encodeURIComponent(r.id) + '">Show on Flavor Profile</a>' : '') + '</p>' +
         '<dl></dl>';
       p.querySelector('h2').textContent = r['Bar name'] + (isFavBar(r) ? ' \u2665' : '');
       p.querySelector('.sub').textContent = [r['Brand'], r['Cacao %'] ? r['Cacao %'] + '%' : '', r['Chocolate type'], r.place].filter(Boolean).join(' · ');

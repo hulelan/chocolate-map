@@ -19,11 +19,11 @@ URL parameters: `?bar=<id>` opens a bar (on the map, it puts that bar and its fa
 
 `collection.html` redirects to the home page so old links keep working.
 
-## Flavour map (`flavour-map.html`)
+## Flavor Profile (`flavour-map.html`, nav label "Flavor Profile")
 
 Bars placed on a flavour map laid out after the IICCT Flavour Projection map (four quadrants around Chocolatey), from their printed or published tasting notes (`Tasting notes (EN)`). The words that count as each point are `NODES` in the page. Click a point or a quadrant name to list the bars, and a bar in the list to show it on the map (its "Open in Collection" link goes to the table); `?bar=<id>` shows one bar's notes. `wheel.html`, the old tasting wheel, now redirects here.
 
-## Makers (`makers.html`)
+## Wiki (`makers.html`, nav label "Wiki")
 
 A bubble-and-line graph of what the IICCT Level 2 course said about chocolate makers. Orange bubbles are makers, teal ones are topics (cocoa butter, roasting, sourcing…); each line holds the notes linking them, and dashed yellow lines are makers the class compared directly. Click a maker for everything said about it, a topic to compare makers on it, or a line for the notes behind it; `?n=m:<maker>` or `?n=c:<topic>` opens one. The notes are `data/maker_facts.json` (paraphrased from the class transcripts, with recording, timestamp and speaker). A maker with bars in the collection links to them with `./?brand=<Brand>`.
 
