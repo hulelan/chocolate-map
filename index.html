@@ -6,6 +6,9 @@
   <title>Cacao Map — Collection</title>
   <script src="theme.js"></script>
   <script src="profile.js"></script>
+  <script src="flavours.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" />
   <style>
     :root {
       --bg: #1f1a17; --panel: #2a2320; --panel-2: #352c27; --text: #f3ece7; --muted: #b7a99f;
@@ -97,26 +100,94 @@
       .chips { padding: 0 16px; }
       dl { grid-template-columns: 1fr; } dt { margin-top: 6px; }
     }
+
+    /* ---------- Wall view (the default) ---------- */
+    :root { --rule: var(--border); }
+    html.bw { --rule: #000; --muted: #444; }
+    html.bw body { font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body.view-wall { height: auto; min-height: 100%; display: block; }
+    body.view-wall .wrap, body.view-wall .table-only { display: none !important; }
+    body.view-table .wall-only { display: none !important; }
+    .measure { width: min(1280px, 92%); margin-left: auto; margin-right: auto; }
+    .intro { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between; padding: 36px 0 32px; }
+    .intro h1 { margin: 0; flex: 1 1 520px; font-weight: 700; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; }
+    .intro p { margin: 0; flex: 1 1 320px; max-width: 420px; font-size: 17px; line-height: 1.5; }
+    .intro .todo { outline: 1px dashed var(--muted); padding: 4px 6px; color: var(--muted); }
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px; }
+    .tools label { display: flex; align-items: center; gap: 8px; }
+    #file-by { font: inherit; height: 44px; padding: 0 10px; background: var(--panel-2); border: 1px solid var(--rule); color: var(--text); }
+    body.view-table .tools { display: contents; }
+    body.view-wall .controls { padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); justify-content: space-between; gap: 12px 24px; }
+    body.view-wall .controls .seg { border: none; gap: 8px; }
+    body.view-wall .controls .seg button { font-size: 15px; padding: 10px 16px; min-height: 44px; border: 1px solid var(--rule); background: none; color: var(--text); font-weight: 400; }
+    body.view-wall .controls .seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    body.view-wall #view { gap: 0; }
+    body.view-wall #view button { padding: 10px 14px; }
+    body.view-wall #view button + button { border-left: none; }
+    body.view-wall #q { flex: none; width: 220px; height: 44px; padding: 0 12px; font-size: 15px; border-color: var(--rule); }
+    body.view-wall .chips { padding: 0; }
+    #wall { display: flex; flex-direction: column; gap: 36px; padding: 36px 0 0; }
+    .group { display: flex; flex-direction: column; gap: 20px; }
+    .group-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+    .group-h h2 { margin: 0; font-weight: 700; font-size: 26px; }
+    .group-h a { font-size: 15px; padding: 12px 0; color: var(--text); text-decoration: none; cursor: pointer; }
+    .group-h a:hover, .tile:hover b { text-decoration: underline; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 32px 24px; }
+    .tile { display: flex; flex-direction: column; gap: 10px; color: var(--text); text-decoration: none; }
+    .tile .ph { aspect-ratio: 3 / 4; overflow: hidden; background: var(--panel-2); border: 1px solid var(--rule); }
+    /* The photos show the wrapper on a table top; zoom in so the wrapper fills the frame */
+    .tile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.32); }
+    .tile .t { display: flex; flex-direction: column; gap: 3px; }
+    .tile b { font-weight: 600; font-size: 17px; line-height: 1.25; }
+    .tile .m { font-size: 14px; }
+    .tile .n { font-size: 14px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+    body.view-wall .controls, body.view-wall .chips { width: min(1280px, 92%); margin-left: auto; margin-right: auto; }
+    body.view-table .tools label:has(#q) { flex: 1; min-width: 180px; }
+    body.view-table #q { width: 100%; }
+    .wall-empty { padding: 40px 0; color: var(--muted); }
+    .wall-foot { margin-top: 48px; margin-bottom: 56px; border-top: 1px solid var(--rule); padding-top: 16px; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    .wall-foot a { padding: 12px 0; color: var(--text); text-decoration: none; }
+    .wall-foot a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .intro { padding: 24px 0 20px; }
+      .intro h1 { font-size: 30px; flex-basis: 100%; }
+      body.view-wall .tools, body.view-wall .tools label:has(#q) { width: 100%; }
+      body.view-wall #q { flex: 1; width: auto; }
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+      .tile b { font-size: 15px; } .tile .m, .tile .n { font-size: 13px; }
+      .group-h h2 { font-size: 22px; }
+    }
   </style>
   <link rel="stylesheet" href="site.css" />
   <link rel="stylesheet" href="bw.css" />
 </head>
-<body>
+<body class="view-wall">
   <header class="site-bar">
     <div class="site-name">Cacao Map</div>
     <button class="site-btn" data-theme-toggle>Black &amp; white</button>
     <nav class="site-nav"><a class="site-btn on" href="./" aria-current="page">Collection</a><a class="site-btn" href="map.html">Map</a><a class="site-btn" href="flavour-map.html">Flavor Profile</a><a class="site-btn" href="makers.html">Wiki</a></nav>
   </header>
-  <div class="controls">
-    <div class="seg" id="fav">
-      <button data-v="all" class="on">All</button>
-      <button data-v="fav" title="Favorite makers: Castronovo, Domori, Idilio, Qantu, Spinnaker">&#9733; Favorites</button>
+  <section class="intro measure wall-only">
+    <h1 id="headline">Bars, kept by their wrappers and filed by where the cacao grew.</h1>
+    <!-- TODO(Lelan): one or two sentences: whose collection this is, since when, and what a visitor can do here. -->
+    <p class="todo">[TODO for Lelan: one or two sentences — whose collection this is, since when, and what a visitor can do here.]</p>
+  </section>
+  <div class="controls" id="controls">
+    <div class="seg" id="fav" role="group" aria-label="Filter">
+      <button data-v="all" class="on" aria-pressed="true">All <span id="n-all"></span></button>
+      <button data-v="fav" aria-pressed="false" title="Favorite makers (Castronovo, Domori, Idilio, Qantu, Spinnaker) and favorite bars">&#9733; Favourites</button>
     </div>
-    <input id="q" type="search" placeholder="Search" />
-    <button class="btn" id="cols-btn">Columns ▾</button>
-    <button class="btn" id="clear">Clear filters</button>
+    <div class="tools">
+      <label class="wall-only">Filed by <select id="file-by"><option value="origin">Origin</option><option value="maker">Maker</option><option value="family">Flavor family</option><option value="copies">Most copies</option></select></label>
+      <label><span class="wall-only">Search</span><input id="q" type="search" placeholder="Search" /></label>
+      <div class="seg" id="view" role="group" aria-label="View"><button data-v="wall" aria-pressed="true">Wall</button><button data-v="table" aria-pressed="false">Table</button></div>
+      <button class="btn table-only" id="cols-btn">Columns ▾</button>
+      <button class="btn table-only" id="clear">Clear filters</button>
+    </div>
   </div>
   <div class="chips" id="chips"></div>
+  <main id="wall" class="measure wall-only"></main>
+  <footer class="wall-foot measure wall-only"><span>Tasting notes are the makers' own, quoted from the wrapper or the maker's site.</span><a href="flavour-map.html">See them on the Flavor Profile →</a></footer>
   <div class="wrap"><table id="t"><thead></thead><tbody></tbody></table><div class="empty" id="empty" hidden>No bars match these filters.</div></div>
 
   <div class="menu" id="menu" hidden></div>
@@ -213,6 +284,7 @@
     function render() {
       const cols = COLUMNS.filter(c => visible.has(c[0]));
       let rows = filtered();
+      if (view === 'wall') { renderWall(rows); renderChips(); syncUrl(); return; }
       if (sort.key) {
         const col = COLUMNS.find(c => c[0] === sort.key);
         rows = rows.slice().sort((a, b) => {
@@ -344,6 +416,91 @@
       placeMenu(m, $('cols-btn'));
     };
 
+
+    /* ---------- Wall: bars as wrapper tiles, grouped ---------- */
+    let view = 'wall', fileBy = 'origin';
+    const expanded = new Set();   // groups opened past the first PER_GROUP
+    const PER_GROUP = 8;
+    const SPECIAL = { none: 'Origin not stated', blend: 'Blends and multiple origins' };
+    function originOf(r) {
+      const c = (r.country || '').trim();
+      if (!c) return SPECIAL.none;
+      if (c === 'Blend' || c.includes(';')) return SPECIAL.blend;
+      return c;
+    }
+    // Main flavour family: the quadrant (or the Chocolatey centre) most of a bar's notes fall in.
+    // Course-kit bars use my own profile, weighted by intensity, as the Flavor Profile page does.
+    const FAMILIES = ['Herbal / Spicy', 'Fruity', 'Vegetal', 'Dark Sweet', 'Chocolatey'];
+    const NODE_IDX = new Map(NODES.map((n, i) => [n[0], i]));
+    function familyOf(r) {
+      const w = [0, 0, 0, 0, 0];
+      if (r['My profile'] && r['My profile'].length) for (const [name, L] of r['My profile']) { const i = NODE_IDX.get(name); if (i != null) w[NODES[i][1]] += L; }
+      else for (const i of notesOf(r['Tasting notes (EN)'] || '')) w[NODES[i][1]] += 1;
+      const best = Math.max(...w);
+      if (!best) return 'No notes on the map';
+      const tied = [0, 1, 2, 3, 4].filter(q => w[q] === best);
+      if (tied.length === 1) return FAMILIES[tied[0]];
+      // a tie goes to the family of the note listed first (profiles: the most intense)
+      if (r['My profile'] && r['My profile'].length) {
+        for (const [name] of r['My profile'].slice().sort((x, y) => y[1] - x[1])) { const i = NODE_IDX.get(name); if (i != null && tied.includes(NODES[i][1])) return FAMILIES[NODES[i][1]]; }
+      } else {
+        for (const part of String(r['Tasting notes (EN)']).split(/[,;.]|\band\b|\bwith\b/)) for (const i of notesOf(part)) if (tied.includes(NODES[i][1])) return FAMILIES[NODES[i][1]];
+      }
+      return FAMILIES[tied[0]];
+    }
+    const groupOf = r => fileBy === 'maker' ? r['Brand'] : fileBy === 'family' ? familyOf(r) : originOf(r);
+    const LAST = new Set([SPECIAL.none, SPECIAL.blend, 'No notes on the map']);
+    const copiesOf = r => r._count || 1;   // course-kit bars: tasted once
+    const byCopies = (a, b) => copiesOf(b) - copiesOf(a) || a['Brand'].localeCompare(b['Brand']) || a['Bar name'].localeCompare(b['Bar name']);
+
+    function tile(r) {
+      const a = document.createElement('a'); a.className = 'tile'; a.href = '?bar=' + encodeURIComponent(r.id);
+      a.onclick = e => { e.preventDefault(); openDetail(r.id); };
+      const ph = document.createElement('div'); ph.className = 'ph';
+      if (r.photos && r.photos[0]) { const img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.src = 'collection/thumb/' + r.photos[0]; ph.appendChild(img); }
+      const t = document.createElement('div'); t.className = 't';
+      const b = document.createElement('b'); b.textContent = r['Bar name'] + (isFavBar(r) ? ' ♥' : '');
+      const m = document.createElement('span'); m.className = 'm'; m.textContent = [r['Brand'], r['Cacao %'] ? r['Cacao %'] + '%' : '', copiesOf(r) + 'x'].filter(Boolean).join(' · ');
+      t.append(b, m);
+      if (r['Tasting notes (EN)']) { const n = document.createElement('span'); n.className = 'n'; n.textContent = r['Tasting notes (EN)']; t.appendChild(n); }
+      a.append(ph, t); return a;
+    }
+    function renderWall(rows) {
+      const wall = $('wall'); wall.replaceChildren();
+      if (!rows.length) { const e = document.createElement('div'); e.className = 'wall-empty'; e.textContent = 'No bars match these filters.'; wall.appendChild(e); return; }
+      let groups;
+      if (fileBy === 'copies') groups = [['Most copies first', rows.slice().sort(byCopies)]];
+      else {
+        const g = new Map();
+        for (const r of rows) { const k = groupOf(r); if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+        groups = [...g.entries()].map(([k, list]) => [k, list.sort(byCopies)])
+          .sort((x, y) => LAST.has(x[0]) - LAST.has(y[0]) || y[1].length - x[1].length || x[0].localeCompare(y[0]));
+      }
+      for (const [name, list] of groups) {
+        const sec = document.createElement('section'); sec.className = 'group';
+        const h = document.createElement('div'); h.className = 'group-h';
+        const h2 = document.createElement('h2'); h2.textContent = name; h.appendChild(h2);
+        const open = fileBy === 'copies' || expanded.has(fileBy + '|' + name);
+        if (fileBy !== 'copies' && list.length > PER_GROUP) {
+          const more = document.createElement('a'); more.href = '#'; more.setAttribute('role', 'button');
+          more.textContent = open ? 'Show fewer' : 'All ' + list.length + ' bars →';
+          more.onclick = e => { e.preventDefault(); const k = fileBy + '|' + name; expanded.has(k) ? expanded.delete(k) : expanded.add(k); render(); };
+          h.appendChild(more);
+        }
+        const grid = document.createElement('div'); grid.className = 'tiles';
+        for (const r of open ? list : list.slice(0, PER_GROUP)) grid.appendChild(tile(r));
+        sec.append(h, grid); wall.appendChild(sec);
+      }
+    }
+    function setView(v) {
+      view = v === 'table' ? 'table' : 'wall';
+      document.body.classList.toggle('view-wall', view === 'wall'); document.body.classList.toggle('view-table', view === 'table');
+      $('view').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === view); b.setAttribute('aria-pressed', b.dataset.v === view); });
+      $('q').placeholder = view === 'wall' ? 'maker, origin, a flavor…' : 'Search';
+    }
+    $('view').querySelectorAll('button').forEach(b => b.onclick = () => { setView(b.dataset.v); render(); });
+    $('file-by').onchange = () => { fileBy = $('file-by').value; render(); };
+
     /* My IICCT profile (bars tasted in the course): scores + chart drawn like the Seventy% profile */
     function profileBlock(r) {
       if (!r['My profile'] && !r['My off-flavours']) return '';
@@ -397,7 +554,7 @@
     /* Controls */
     $('q').oninput = () => { q = $('q').value.trim(); render(); };
     $('fav').querySelectorAll('button').forEach(b => b.onclick = () => {
-      favMode = b.dataset.v; $('fav').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render();
+      favMode = b.dataset.v; $('fav').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); render();
     });
     $('clear').onclick = () => { filters = {}; pinFilter = null; q = ''; $('q').value = ''; render(); };
 
@@ -406,6 +563,8 @@
       const u = new URL(location.href);
       const pf = filters.place; if (pf && pf.size === 1) u.searchParams.set('place', [...pf][0]); else u.searchParams.delete('place');
       if (pinFilter) u.searchParams.set('pin', pinFilter.id); else u.searchParams.delete('pin');
+      if (view === 'table') u.searchParams.set('view', 'table'); else u.searchParams.delete('view');
+      if (fileBy !== 'origin' && view === 'wall') u.searchParams.set('by', fileBy); else u.searchParams.delete('by');
       history.replaceState(null, '', u);
     }
 
@@ -419,6 +578,11 @@
       const pinId = new URL(location.href).searchParams.get('pin');
       if (pinId) { const p = mapPins.find(x => x.id === pinId); pinFilter = { id: pinId, name: p ? p.name : pinId }; }
       sort = { key: '_count', dir: -1 };   // most copies first
+      const n = rowsForView().length;
+      $('n-all').textContent = n; $('headline').textContent = n + ' bars, kept by their wrappers and filed by where the cacao grew.';
+      const sp = new URL(location.href).searchParams;
+      if (['origin', 'maker', 'family', 'copies'].includes(sp.get('by'))) { fileBy = sp.get('by'); $('file-by').value = fileBy; }
+      setView(sp.get('view'));
       render();
       const open = new URL(location.href).searchParams.get('bar'); if (open) openDetail(open);
     }).catch(() => { $('empty').textContent = 'Could not load the collection.'; $('empty').hidden = false; });

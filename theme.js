@@ -1,8 +1,9 @@
-// Black-and-white version: a per-browser choice, applied before the page draws
+// Black-and-white version (the default): a per-browser choice, applied before the page draws
 (function () {
-  var bw = false;
-  try { bw = localStorage.getItem('cacao-theme') === 'bw'; } catch (e) {}
+  var bw = true;   // black and white unless this browser chose Colour
+  try { bw = localStorage.getItem('cacao-theme') !== 'colour'; } catch (e) {}
   if (/[?&]bw=1/.test(location.search)) bw = true;
+  if (/[?&]bw=0/.test(location.search)) bw = false;
   if (bw) document.documentElement.classList.add('bw');
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
