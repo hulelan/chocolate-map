@@ -49,7 +49,7 @@
   window.profileSVG = function (flavour, off) {
     const id = uid++;
     const hasOff = (off || []).length;
-    return '<svg class="profile-svg" viewBox="0 0 1460 ' + (hasOff ? 2090 : 1040) + '" role="img" aria-label="Flavour profile: ' +
+    return '<svg class="profile-svg" viewBox="0 0 1460 ' + (hasOff ? 2090 : 1040) + '" role="img" aria-label="Flavor profile: ' +
       esc((flavour || []).map(b => b[0] + ' ' + b[1]).concat((off || []).map(b => b[0] + ' ' + b[1])).join(', ') || 'none') + '">' +
       '<defs><filter id="pblur' + id + '" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>' +
       '<style>.pq{font:600 34px system-ui,sans-serif;fill:#000;fill-opacity:.35;letter-spacing:1px}.pn{font:22px system-ui,sans-serif;fill:#000;fill-opacity:.4}.pb{font-family:system-ui,sans-serif;font-weight:600;fill:#fff;paint-order:stroke;stroke:#000;stroke-opacity:.25;stroke-width:3px}</style>' +

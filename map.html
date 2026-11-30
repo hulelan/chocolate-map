@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cacao Map</title>
+  <title>Chocolate Map</title>
 
   <link
     rel="stylesheet"
@@ -128,8 +128,8 @@
 </head>
 <body>
   <header class="site-bar">
-    <div class="site-name">Cacao Map</div>
-    <button class="site-btn" data-theme-toggle>Black &amp; white</button>
+    <div class="site-name">Chocolate Map</div>
+    <button class="site-btn" data-theme-toggle>B&amp;W</button>
     <nav class="site-nav"><a class="site-btn" href="./">Collection</a><a class="site-btn on" href="map.html" aria-current="page">Map</a><a class="site-btn" href="flavour-map.html">Flavor Profile</a><a class="site-btn" href="makers.html">Wiki</a></nav>
   </header>
   <div id="app">
@@ -322,7 +322,7 @@
       if (!pin) { location.hash = ''; return; }
       current = pin;
       el('detail').hidden = false;
-      el('d-crumb').innerHTML = 'Cacao Map / <b>' + escapeHtml(pin.name) + '</b>';
+      el('d-crumb').innerHTML = 'Chocolate Map / <b>' + escapeHtml(pin.name) + '</b>';
       el('d-name').textContent = pin.name;
       el('d-type').textContent = TYPES[pin.type].label;
       el('d-type-dot').style.background = TYPES[pin.type].color;

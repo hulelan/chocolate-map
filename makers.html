@@ -73,8 +73,8 @@
 </head>
 <body>
   <header class="site-bar">
-    <div class="site-name">Cacao Map</div>
-    <button class="site-btn" data-theme-toggle>Black &amp; white</button>
+    <div class="site-name">Chocolate Map</div>
+    <button class="site-btn" data-theme-toggle>B&amp;W</button>
     <nav class="site-nav"><a class="site-btn" href="./">Collection</a><a class="site-btn" href="map.html">Map</a><a class="site-btn" href="flavour-map.html">Flavor Profile</a><a class="site-btn on" href="makers.html" aria-current="page">Wiki</a></nav>
   </header>
   <main>
@@ -83,7 +83,7 @@
         <input id="find" type="search" placeholder="Find a maker or topic" list="names" />
         <datalist id="names"></datalist>
         <div class="seg" id="scope" title="Which topics to show">
-          <button data-v="process">Process &amp; flavour</button>
+          <button data-v="process">Process &amp; flavor</button>
           <button data-v="all">All topics</button>
         </div>
         <div class="seg" id="show">
@@ -212,7 +212,7 @@
       const makers = nodes.filter(n => n.kind === 'maker').sort((a, b) => b.facts.length - a.facts.length);
       const topics = nodes.filter(n => n.kind === 'concept').sort((a, b) => b.facts.length - a.facts.length);
       const cmps = shownFacts.filter(f => f.comparison);
-      return '<h2>Makers and what we learned</h2><div class="sub">' + (scope === 'all' ? '' : 'Showing only how makers handle the steps and ingredients that change flavour: fermentation, drying, roasting, refining, conching, cocoa butter, sugar, lecithin, vanilla, recipe, defects and storage. ') +
+      return '<h2>Makers and what we learned</h2><div class="sub">' + (scope === 'all' ? '' : 'Showing only how makers handle the steps and ingredients that change flavor: fermentation, drying, roasting, refining, conching, cocoa butter, sugar, lecithin, vanilla, recipe, defects and storage. ') +
         shownFacts.length + ' notes on ' + makers.length + ' makers, linked by ' + topics.length + ' topics. Click a bubble to see everything said about it; click a topic to compare makers on it.</div>' +
         '<h3>Makers</h3><div class="chips">' + makers.map(chip).join('') + '</div>' +
         '<h3>Topics</h3><div class="chips">' + topics.map(chip).join('') + '</div>' +

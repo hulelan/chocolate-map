@@ -1,4 +1,4 @@
-# Cacao Map
+# Chocolate Map
 
 A map of cacao farms and chocolate makers, and a table of the bars in my collection.
 
@@ -33,7 +33,7 @@ A bubble-and-line graph of what the IICCT Level 2 course said about chocolate ma
 
 ## Favorites and black and white
 
-The favorite makers are `FAVORITE_BRANDS` (★) and favorite single bars `FAVORITE_BARS` (♥) in `index.html` and `flavour-map.html`. When a bar has several copies, the first one in the spreadsheet supplies the photos shown by default. The black-and-white version is `bw.css`, switched by `theme.js` and remembered per browser (`?bw=1` / `?bw=0` force it on / off; black and white is the default). It changes the page around the map and the wheel, which both stay in colour.
+The favorite makers are `FAVORITE_BRANDS` (★) and favorite single bars `FAVORITE_BARS` (♥) in `index.html` and `flavour-map.html`. When a bar has several copies, the first one in the spreadsheet supplies the photos shown by default. The black-and-white version is `bw.css`, switched by `theme.js` and remembered per browser (`?bw=1` / `?bw=0` force it on / off; black and white is the default). It changes the page around the map and the wheel, which both stay in color.
 
 ## Updating the collection
 

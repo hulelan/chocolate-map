@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cacao Map — Collection</title>
+  <title>Chocolate Map — Collection</title>
   <script src="theme.js"></script>
   <script src="profile.js"></script>
   <script src="flavours.js"></script>
@@ -112,7 +112,6 @@
     .intro { display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between; padding: 36px 0 32px; }
     .intro h1 { margin: 0; flex: 1 1 520px; font-weight: 700; font-size: 44px; line-height: 1.12; letter-spacing: -0.01em; }
     .intro p { margin: 0; flex: 1 1 320px; max-width: 420px; font-size: 17px; line-height: 1.5; }
-    .intro .todo { outline: 1px dashed var(--muted); padding: 4px 6px; color: var(--muted); }
     .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 15px; }
     .tools label { display: flex; align-items: center; gap: 8px; }
     #file-by { font: inherit; height: 44px; padding: 0 10px; background: var(--panel-2); border: 1px solid var(--rule); color: var(--text); }
@@ -163,19 +162,17 @@
 </head>
 <body class="view-wall">
   <header class="site-bar">
-    <div class="site-name">Cacao Map</div>
-    <button class="site-btn" data-theme-toggle>Black &amp; white</button>
+    <div class="site-name">Chocolate Map</div>
+    <button class="site-btn" data-theme-toggle>B&amp;W</button>
     <nav class="site-nav"><a class="site-btn on" href="./" aria-current="page">Collection</a><a class="site-btn" href="map.html">Map</a><a class="site-btn" href="flavour-map.html">Flavor Profile</a><a class="site-btn" href="makers.html">Wiki</a></nav>
   </header>
   <section class="intro measure wall-only">
-    <h1 id="headline">Bars, kept by their wrappers and filed by where the cacao grew.</h1>
-    <!-- TODO(Lelan): one or two sentences: whose collection this is, since when, and what a visitor can do here. -->
-    <p class="todo">[TODO for Lelan: one or two sentences — whose collection this is, since when, and what a visitor can do here.]</p>
+    <h1 id="headline">Chocolate Map</h1>
   </section>
   <div class="controls" id="controls">
     <div class="seg" id="fav" role="group" aria-label="Filter">
       <button data-v="all" class="on" aria-pressed="true">All <span id="n-all"></span></button>
-      <button data-v="fav" aria-pressed="false" title="Favorite makers (Castronovo, Domori, Idilio, Qantu, Spinnaker) and favorite bars">&#9733; Favourites</button>
+      <button data-v="fav" aria-pressed="false" title="Favorite makers (Castronovo, Domori, Idilio, Qantu, Spinnaker) and favorite bars">&#9733; Favorites</button>
     </div>
     <div class="tools">
       <label class="wall-only">Filed by <select id="file-by"><option value="origin">Origin</option><option value="maker">Maker</option><option value="family">Flavor family</option><option value="copies">Most copies</option></select></label>
@@ -509,7 +506,7 @@
       const flav = profileText(r['My profile']), off = profileText(r['My off-flavours']);
       return '<div class="profile"><h3>My tasting profile</h3>' + (sc ? '<div class="scores">' + sc + '</div>' : '') +
         profileSVG(r['My profile'], r['My off-flavours']) +
-        '<p class="note">' + esc(flav ? 'Flavours: ' + flav + '.' : 'No positive flavours marked.') + ' ' + esc(off ? 'Off-flavours: ' + off + '.' : 'No off-flavours marked.') +
+        '<p class="note">' + esc(flav ? 'Flavors: ' + flav + '.' : 'No positive flavors marked.') + ' ' + esc(off ? 'Off-flavors: ' + off + '.' : 'No off-flavors marked.') +
         ' Intensity 1–5; each step doubles the blob area. Profiled in the IICCT system on Seventy%.</p></div>';
     }
 
@@ -579,7 +576,7 @@
       if (pinId) { const p = mapPins.find(x => x.id === pinId); pinFilter = { id: pinId, name: p ? p.name : pinId }; }
       sort = { key: '_count', dir: -1 };   // most copies first
       const n = rowsForView().length;
-      $('n-all').textContent = n; $('headline').textContent = n + ' bars, kept by their wrappers and filed by where the cacao grew.';
+      $('n-all').textContent = n;
       const sp = new URL(location.href).searchParams;
       if (['origin', 'maker', 'family', 'copies'].includes(sp.get('by'))) { fileBy = sp.get('by'); $('file-by').value = fileBy; }
       setView(sp.get('view'));

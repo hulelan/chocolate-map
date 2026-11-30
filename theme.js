@@ -7,7 +7,7 @@
   if (bw) document.documentElement.classList.add('bw');
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      b.textContent = bw ? 'Colour' : 'Black & white';
+      b.textContent = bw ? 'Color' : 'B&W';
       b.onclick = function () {
         try { localStorage.setItem('cacao-theme', bw ? 'colour' : 'bw'); } catch (e) {}
         var u = new URL(location.href); u.searchParams.delete('bw'); location.replace(u);
