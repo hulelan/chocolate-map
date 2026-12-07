@@ -172,7 +172,7 @@
   <div class="controls" id="controls">
     <div class="seg" id="fav" role="group" aria-label="Filter">
       <button data-v="all" class="on" aria-pressed="true">All <span id="n-all"></span></button>
-      <button data-v="fav" aria-pressed="false" title="Favorite makers (Castronovo, Domori, Idilio, Qantu, Spinnaker) and favorite bars">&#9733; Favorites</button>
+      <button data-v="fav" aria-pressed="false" title="Favorite bars">&#9733; Favorites</button>
     </div>
     <div class="tools">
       <label class="wall-only">Filed by <select id="file-by"><option value="origin">Origin</option><option value="maker">Maker</option><option value="family">Flavor family</option><option value="copies">Most copies</option></select></label>
@@ -198,10 +198,24 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = id => document.getElementById(id);
     const COL_KEY = 'chocolate-collection-cols-v4';
-    const FAVORITE_BRANDS = new Set(['Castronovo Chocolate', 'Domori', 'Idilio Origins', 'Qantu', 'Spinnaker Chocolate']);
+    const FAVORITE_BRANDS = new Set();   // no whole-maker favorites; only the bars below
     const isFav = r => FAVORITE_BRANDS.has(r['Brand']) || isFavBar(r);
-    // Favorite bars (Brand|Bar name), marked with a heart; their makers needn't be favorites
-    const FAVORITE_BARS = new Set(['Spinnaker Chocolate|70% Tanzania']);
+    // Favorite bars (Brand|Bar name), marked with a heart
+    const FAVORITE_BARS = new Set([
+      'Domori|Criollo 70% Puertofino',
+      'Idilio Origins|Porcelana Criollo Puro 74%, Zulia, Venezuela',
+      'Spinnaker Chocolate|70% Tanzania',
+      'Castronovo Chocolate|Passion Fruit White Chocolate',
+      'Castronovo Chocolate|Tumaco, Colombia Dark Milk 60%',
+      'Castronovo Chocolate|Sierra Nevada, Colombia',
+      'Qantu|Bagua, Amazonas, Peru',
+      'Qantu|Morropón, Piura, Peru',
+      'Qantu|Chaska, Junín, Peru',
+      'Qantu|Gran Blanco, Piura, Peru',
+      'Dick Taylor Craft Chocolate|Vanuatu, Malekula 78%',
+      'Soma Chocolatemaker|Ginger Milk Pudding',
+      'Soma Chocolatemaker|Tiền Giang, Vietnam'
+    ]);
     const isFavBar = r => FAVORITE_BARS.has(r['Brand'] + '|' + r['Bar name']);
 
     const isTried = r => r['Status'] === 'Tried once';   // tasted once (course kit), not in the collection

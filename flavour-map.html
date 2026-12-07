@@ -85,7 +85,7 @@
     <div class="map-wrap">
       <div class="seg" id="show">
         <button data-v="all" class="on">All</button>
-        <button data-v="fav" title="Favorite makers: Castronovo, Domori, Idilio, Qantu, Spinnaker">&#9733; Favorites</button>
+        <button data-v="fav" title="Favorite bars">&#9733; Favorites</button>
       </div>
       <svg id="map" viewBox="0 0 1460 1040"></svg>
       <div class="credit">Layout after the IICCT Flavor Projection map. Bars are placed from the tasting notes their makers print or publish; bars I tried in the course, from my own IICCT profile.</div>
@@ -97,10 +97,24 @@
     'use strict';
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = id => document.getElementById(id);
-    const FAVORITE_BRANDS = new Set(['Castronovo Chocolate', 'Domori', 'Idilio Origins', 'Qantu', 'Spinnaker Chocolate']);
+    const FAVORITE_BRANDS = new Set();   // no whole-maker favorites; only the bars below
     const isFav = r => FAVORITE_BRANDS.has(r['Brand']) || isFavBar(r);
-    // Favorite bars (Brand|Bar name), marked with a heart; their makers needn't be favorites
-    const FAVORITE_BARS = new Set(['Spinnaker Chocolate|70% Tanzania']);
+    // Favorite bars (Brand|Bar name), marked with a heart
+    const FAVORITE_BARS = new Set([
+      'Domori|Criollo 70% Puertofino',
+      'Idilio Origins|Porcelana Criollo Puro 74%, Zulia, Venezuela',
+      'Spinnaker Chocolate|70% Tanzania',
+      'Castronovo Chocolate|Passion Fruit White Chocolate',
+      'Castronovo Chocolate|Tumaco, Colombia Dark Milk 60%',
+      'Castronovo Chocolate|Sierra Nevada, Colombia',
+      'Qantu|Bagua, Amazonas, Peru',
+      'Qantu|Morropón, Piura, Peru',
+      'Qantu|Chaska, Junín, Peru',
+      'Qantu|Gran Blanco, Piura, Peru',
+      'Dick Taylor Craft Chocolate|Vanuatu, Malekula 78%',
+      'Soma Chocolatemaker|Ginger Milk Pudding',
+      'Soma Chocolatemaker|Tiền Giang, Vietnam'
+    ]);
     const isFavBar = r => FAVORITE_BARS.has(r['Brand'] + '|' + r['Bar name']);
 
     const isTried = r => r['Status'] === 'Tried once';

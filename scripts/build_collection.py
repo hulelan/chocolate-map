@@ -119,7 +119,7 @@ COUNTRIES = {  # fallback: country centroid
     "vietnam": (14.1, 108.3), "india": (21.0, 78.0), "indonesia": (-2.5, 118.0), "thailand": (15.5, 101.0),
     "sri lanka": (7.6, 80.7), "trinidad": (10.45, -61.3), "grenada": (12.1, -61.7), "jamaica": (18.1, -77.3),
     "haiti": (19.0, -72.3), "costa rica": (9.9, -84.1), "taiwan": (23.7, 121.0), "malaysia": (4.2, 102.0),
-    "vanuatu": (-15.4, 166.9), "honduras": (14.9, -87.98),
+    "vanuatu": (-15.4, 166.9), "cuba": (21.5, -79.0), "honduras": (14.9, -87.98),
     "el salvador": (13.7, -89.2), "togo": (8.6, 0.9), "papua new guinea": (-6.3, 145.0), "são tomé": (0.3, 6.6), "sao tome": (0.3, 6.6),
 }
 
