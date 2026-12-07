@@ -215,7 +215,8 @@ def main():
     for r in rows:
         best = r["Best photo"].replace(" (NOT FOUND)", "")
         folder = os.path.dirname(best)
-        photos = [os.path.basename(best)] + [p.strip() for p in r["Accessory photos"].split(",") if p.strip()]
+        # bars bought but with no wrapper kept have no photos
+        photos = ([os.path.basename(best)] if best else []) + [p.strip() for p in r["Accessory photos"].split(",") if p.strip()]
         names = []
         for p in photos:
             src = os.path.join(folder, p)
