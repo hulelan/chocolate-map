@@ -19,6 +19,7 @@
 - Idilio Origins' chocolates all share a common taste [don't remember how or why], such that they do get a bit old when you discover the variation isn't great between bars, but I enjoy the common texture. 
 - Cacaosuyo also needs a slow pace, but think El Ganso is very special. 
 - Friis-Holm can get quite chocolate-y (good) and is a good way to explore (in a narrow direction) the effects of fermentation duration on flavor. 
+- Fossa has some really innovative (good) flavors and some really innovative (bad) flavors. I have found this to be mostly explained by whether you would expect this flavor to be sweet and fatty in the mouth, regardless of how much sugar or cocoa butter they actually use. 
 - I don't really want to get into "badness" yet because it could very well just be my fault when I was tasting it pre-IICCT. 
 
 Last Updated: December 8, 2026
