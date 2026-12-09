@@ -10,5 +10,6 @@
   .site-bar { height: auto; padding: 10px 16px; flex-wrap: wrap; }
   .site-bar .site-nav { margin-left: 0; width: 100%; }
   .site-bar [data-theme-toggle] { order: 0; }
-  .site-bar .site-nav .site-btn { flex: 1; justify-content: center; }
+  .site-bar .site-nav { gap: 6px; }
+  .site-bar .site-nav .site-btn { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: 12px; }
 }

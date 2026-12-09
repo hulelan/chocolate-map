@@ -61,3 +61,7 @@ Serve the folder over http, for example `python3 -m http.server`, and open http:
 - [Castronovo Chocolate](https://www.castronovochocolate.com/)
 - [BOHO Chocolate](https://bohochocolate.com/about)
 - [Heirloom Cacao Preservation Fund](https://www.hcpcacao.org/)
+
+## Opinions
+
+`opinions.html` shows `opinions.md`. Edit the Markdown file (headings, paragraphs, `-` lists, **bold**, *italic*, [links](url)); the page needs no changes.

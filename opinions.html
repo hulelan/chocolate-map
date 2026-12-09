@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chocolate Map — Opinions</title>
+  <script src="theme.js"></script>
+  <style>
+    :root {
+      --bg: #1f1a17; --panel: #2a2320; --panel-2: #352c27; --text: #f3ece7; --muted: #b7a99f;
+      --border: #443a34; --accent: #d98e3b; --on-accent: #241a10;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); }
+    /* The text lives in opinions.md; this page only shows it */
+    article { max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; font-size: 17px; line-height: 1.6; }
+    article h1 { font-size: 32px; line-height: 1.2; margin: 0 0 20px; }
+    article h2 { font-size: 22px; margin: 36px 0 8px; }
+    article h3 { font-size: 18px; margin: 28px 0 6px; }
+    article p, article ul, article ol { margin: 0 0 14px; }
+    article a { color: var(--accent); }
+    article blockquote { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--border); color: var(--muted); }
+    article hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+    .err { color: var(--muted); }
+  </style>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="bw.css" />
+</head>
+<body>
+  <header class="site-bar">
+    <div class="site-name">Chocolate Map</div>
+    <button class="site-btn" data-theme-toggle>B&amp;W</button>
+    <nav class="site-nav"><a class="site-btn" href="./">Collection</a><a class="site-btn" href="map.html">Map</a><a class="site-btn" href="flavour-map.html">Flavor Profile</a><a class="site-btn" href="makers.html">Wiki</a><a class="site-btn on" href="opinions.html" aria-current="page">Opinions</a></nav>
+  </header>
+  <article id="text"></article>
+  <script>
+    // A small Markdown reader: headings, paragraphs, lists, quotes, rules, **bold**, *italic*, [links](url)
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const inline = s => esc(s)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => /^(https?:|mailto:|[\w./#?=-]+$)/.test(u) ? '<a href="' + u + '">' + t + '</a>' : m)
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/(^|[^*])\*([^*]+)\*/g, '$1<i>$2</i>');
+    function render(md) {
+      md = md.replace(/<!--[\s\S]*?-->/g, '');
+      const out = [];
+      for (const block of md.split(/\n\s*\n/)) {
+        const lines = block.split('\n').filter(l => l.trim());
+        if (!lines.length) continue;
+        const h = lines[0].match(/^(#{1,3})\s+(.*)/);
+        if (h && lines.length === 1) { out.push('<h' + h[1].length + '>' + inline(h[2]) + '</h' + h[1].length + '>'); continue; }
+        if (/^(-{3,}|\*{3,})$/.test(lines[0].trim())) { out.push('<hr>'); continue; }
+        if (lines.every(l => /^\s*[-*]\s+/.test(l))) { out.push('<ul>' + lines.map(l => '<li>' + inline(l.replace(/^\s*[-*]\s+/, '')) + '</li>').join('') + '</ul>'); continue; }
+        if (lines.every(l => /^\s*\d+[.)]\s+/.test(l))) { out.push('<ol>' + lines.map(l => '<li>' + inline(l.replace(/^\s*\d+[.)]\s+/, '')) + '</li>').join('') + '</ol>'); continue; }
+        if (lines.every(l => /^>\s?/.test(l))) { out.push('<blockquote>' + inline(lines.map(l => l.replace(/^>\s?/, '')).join(' ')) + '</blockquote>'); continue; }
+        out.push('<p>' + lines.map(inline).join('<br>') + '</p>');
+      }
+      return out.join('\n');
+    }
+    fetch('opinions.md', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw 0; return r.text(); })
+      .then(md => { document.getElementById('text').innerHTML = render(md); })
+      .catch(() => { document.getElementById('text').innerHTML = '<p class="err">Couldn’t load the opinions.</p>'; });
+  </script>
+</body>
+</html>
