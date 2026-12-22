@@ -43,7 +43,6 @@
     .node.dim { opacity: .15; }
     .node text { fill: var(--text); font-size: 11px; pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
     .node.concept text { font-style: italic; }
-    .hint { position: absolute; left: 20px; bottom: 10px; color: var(--muted); font-size: 11px; pointer-events: none; }
 
     aside { border-left: 1px solid var(--border); background: var(--panel); overflow-y: auto; padding: 16px 18px 40px; }
     aside h2 { margin: 0 0 4px; font-size: 18px; }
@@ -60,7 +59,6 @@
     .chips a { font-size: 12px; padding: 2px 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); cursor: pointer; text-decoration: none; }
     .chips a.m { border-color: var(--maker); }
     .chips a b { color: var(--muted); font-weight: 400; margin-left: 4px; }
-    .foot { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.4; }
     @media (max-width: 900px) {
       main { display: block; overflow: hidden auto; }
       .graph-wrap { height: 72vh; }
@@ -93,7 +91,6 @@
         <div class="legend"><span><i style="background:var(--maker)"></i>Maker</span><span><i style="background:var(--concept)"></i>Topic</span><span><i class="line"></i>Compared in class</span></div>
       </div>
       <svg id="graph"></svg>
-      <div class="hint">Drag to move, scroll or pinch to zoom, click a bubble or a line.</div>
     </div>
     <aside id="side"></aside>
   </main>
@@ -204,19 +201,17 @@
     const factHtml = (f, skip) => '<div class="fact' + (f.comparison ? ' cmp' : '') + '">' + esc(f.fact) +
       '<div>' + f.makers.filter(m => m !== skip).map(m => '<span class="tag m" data-id="' + esc(mId(m)) + '">' + esc(m) + '</span>').join('') +
       f.concepts.filter(c => c !== skip).map(c => '<span class="tag" data-id="' + esc(cId(c)) + '">' + esc(c) + '</span>').join('') + '</div>' +
-      '<div class="src">' + esc([f.source, f.time, f.speaker].filter(Boolean).join(' · ')) + (f.confidence === 'low' ? ' · name or detail uncertain' : '') + '</div></div>';
+      '<div class="src">' + esc([f.source, f.time, f.speaker].filter(Boolean).join(' · ')) + '</div></div>';
     const chip = n => '<a class="' + (n.kind === 'maker' ? 'm' : '') + '" data-id="' + esc(n.id) + '">' + esc(n.name) + '<b>' + n.facts.length + '</b></a>';
-    const foot = '<div class="foot">What the IICCT Level 2 course (2026) said about chocolate makers, in my own words, with where in the class it came up. Teachers\' and students\' views, not checked facts.</div>';
 
     function sideOverview() {
       const makers = nodes.filter(n => n.kind === 'maker').sort((a, b) => b.facts.length - a.facts.length);
       const topics = nodes.filter(n => n.kind === 'concept').sort((a, b) => b.facts.length - a.facts.length);
       const cmps = shownFacts.filter(f => f.comparison);
-      return '<h2>Makers and what we learned</h2><div class="sub">' + (scope === 'all' ? '' : 'Showing only how makers handle the steps and ingredients that change flavor: fermentation, drying, roasting, refining, conching, cocoa butter, sugar, lecithin, vanilla, recipe, defects and storage. ') +
-        shownFacts.length + ' notes on ' + makers.length + ' makers, linked by ' + topics.length + ' topics. Click a bubble to see everything said about it; click a topic to compare makers on it.</div>' +
+      return '<div class="sub">' + shownFacts.length + ' notes on ' + makers.length + ' makers, linked by ' + topics.length + ' topics.</div>' +
         '<h3>Makers</h3><div class="chips">' + makers.map(chip).join('') + '</div>' +
         '<h3>Topics</h3><div class="chips">' + topics.map(chip).join('') + '</div>' +
-        (mode === 'cmp' ? '<h3>Compared in class</h3>' + cmps.map(f => factHtml(f)).join('') : '') + foot;
+        (mode === 'cmp' ? '<h3>Compared in class</h3>' + cmps.map(f => factHtml(f)).join('') : '');
     }
     function sideMaker(n) {
       const byC = new Map();
@@ -227,18 +222,18 @@
         (brands ? '<a class="btn" href="./?brand=' + encodeURIComponent(brands.name) + '">' + brands.count + (brands.count === 1 ? ' bar' : ' bars') + ' in the collection</a>' : '') +
         (cmps.length ? '<h3>Compared with other makers</h3>' + cmps.map(f => factHtml(f, n.name)).join('') : '') +
         [...byC.entries()].sort((a, b) => b[1].length - a[1].length).map(([c, fs]) =>
-          '<h3><a data-id="' + esc(cId(c)) + '">' + esc(c) + '</a></h3>' + fs.filter(f => !f.comparison).map(f => factHtml(f, n.name)).join('')).join('') + foot;
+          '<h3><a data-id="' + esc(cId(c)) + '">' + esc(c) + '</a></h3>' + fs.filter(f => !f.comparison).map(f => factHtml(f, n.name)).join('')).join('');
     }
     function sideConcept(n) {
       const byM = new Map();
       for (const f of n.facts) for (const m of f.makers) { if (!byM.has(m)) byM.set(m, []); byM.get(m).push(f); }
-      return '<h2 style="text-transform:capitalize">' + esc(n.name) + '</h2><div class="sub">' + byM.size + ' makers, ' + n.facts.length + ' notes. Side by side:</div>' +
+      return '<h2 style="text-transform:capitalize">' + esc(n.name) + '</h2><div class="sub">' + byM.size + ' makers, ' + n.facts.length + ' notes</div>' +
         [...byM.entries()].sort((a, b) => b[1].length - a[1].length).map(([m, fs]) =>
-          '<h3><a data-id="' + esc(mId(m)) + '">' + esc(m) + '</a></h3>' + fs.map(f => factHtml(f, n.name)).join('')).join('') + foot;
+          '<h3><a data-id="' + esc(mId(m)) + '">' + esc(m) + '</a></h3>' + fs.map(f => factHtml(f, n.name)).join('')).join('');
     }
     function sideLink(l) {
       return '<h2>' + esc(l.source.name) + ' — ' + esc(l.target.name) + '</h2><div class="sub">' + (l.cmp ? 'Compared in class' : l.facts.length + (l.facts.length === 1 ? ' note' : ' notes')) + '</div>' +
-        l.facts.map(f => factHtml(f)).join('') + foot;
+        l.facts.map(f => factHtml(f)).join('');
     }
     function renderSide() {
       const s = $('side');

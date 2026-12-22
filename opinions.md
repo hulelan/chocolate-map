@@ -9,7 +9,6 @@
 
 # Opinions
 
-[in-progress-and-hence-mind-the-lack-of-precision-so-far]
 - Castronovo is an all-timer. The dark chocolates are very pure and complex in the notes. I was also moved to respect milk chocolates and milk-based infusions from her work.
 - Qantu's chocolates all tend towards the acidic and fruity range, as is natural given the Peruvian focus. These notes come out super strongly in an educational and very enjoyable way. 
 - Soma Chocolate is especially good at infusions. They are good at dark, but much better at infusions.

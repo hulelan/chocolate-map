@@ -36,7 +36,6 @@
     svg .node text.n { font-size: 20px; font-weight: 700; }
     svg .quad { font-size: 46px; font-weight: 500; cursor: pointer; letter-spacing: .5px; }
     svg .quad.sel { text-decoration: underline; }
-    .credit { color: var(--muted); font-size: 11px; }
 
     aside { border-left: 1px solid var(--border); background: var(--panel); overflow-y: auto; padding: 16px 18px 40px; }
     aside h2 { margin: 0 0 4px; font-size: 18px; }
@@ -59,7 +58,6 @@
     .bar.rel { cursor: pointer; }
     .bar.on { border-color: var(--accent); outline: 1px solid var(--accent); }
     .bar .open { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--muted); }
-    .foot { color: var(--muted); font-size: 12px; margin-top: 18px; line-height: 1.4; }
     @media (max-width: 900px) {
       /* One column that scrolls up and down only: the map, then the list */
       main { display: block; min-height: 0; overflow: hidden auto; touch-action: pan-y pinch-zoom; }
@@ -88,7 +86,6 @@
         <button data-v="fav" title="Favorite bars">&#9733; Favorites</button>
       </div>
       <svg id="map" viewBox="0 0 1460 1040"></svg>
-      <div class="credit">Layout after the IICCT Flavor Projection map. Bars are placed from the tasting notes their makers print or publish; bars I tried in the course, from my own IICCT profile.</div>
     </div>
     <aside id="side"></aside>
   </main>
@@ -221,12 +218,12 @@
       }).filter(x => x.score > 0).sort((x, y) => y.score - x.score || y.b.copies - x.b.copies).slice(0, 30).map(x => x.b);
     }
     const selName = () => !selected ? '' : selected.node != null ? NODES[selected.node][0] : QUADS[selected.quad][0];
-    function renderRelated(side, foot) {
+    function renderRelated(side) {
       const r = focusBar.r, related = relatedTo(focusBar), filter = selName(), mine = noteNames(focusBar);
       side.innerHTML =
         '<div class="pinned' + (previewBar ? '' : ' on') + '" id="pinned">' +
           '<div class="top">' + (r.photos && r.photos[0] ? '<img alt="" src="collection/thumb/' + encodeURIComponent(r.photos[0]) + '"/>' : '') +
-          '<div><h2>' + esc(r['Bar name']) + triedTag(r) + '</h2><div class="sub">' + esc(r['Brand']) + '<br>' + (r['My profile'] ? 'My profile: ' + esc(profileText(r['My profile']) || 'no positive flavors') + (r['My score'] != null ? ' · score ' + r['My score'] : '') : esc(r['Tasting notes (EN)'] || 'No published tasting notes.')) + '</div></div></div>' +
+          '<div><h2>' + esc(r['Bar name']) + triedTag(r) + '</h2><div class="sub">' + esc(r['Brand']) + '<br>' + (r['My profile'] ? 'My profile: ' + esc(profileText(r['My profile']) || 'no positive flavors') + (r['My score'] != null ? ' · score ' + r['My score'] : '') : esc(r['Tasting notes (EN)'])) + '</div></div></div>' +
           '<div class="tags">' + mine.map(n => '<span>' + esc(n) + '</span>').join('') + '</div>' +
           (r['My profile'] ? '<div class="prof">' + profileSVG(r['My profile'], r['My off-flavours']) + '</div>' : '') +
           '<a class="btn" href="./?bar=' + encodeURIComponent(r.id) + '">Open in Collection</a>' +
@@ -240,7 +237,7 @@
             '<span><b>' + esc(b.r['Bar name']) + '</b>' + triedTag(b.r) + '<div class="m">' + esc([b.r['Brand'], b.r['Cacao %'] ? b.r['Cacao %'] + '%' : ''].filter(Boolean).join(' · ')) + '</div>' +
             '<div class="n">' + shared.map(n => '<b>' + esc(n) + '</b>').concat(others.map(esc)).join(', ') + '</div>' +
             '<a class="open" href="./?bar=' + encodeURIComponent(b.r.id) + '">Open in Collection</a></span></div>';
-        }).join('') + foot;
+        }).join('');
       $('pinned').onclick = e => { if (e.target.closest('a')) return; previewBar = null; render(); };
       side.querySelectorAll('.rel').forEach(el => el.onclick = e => {
         if (e.target.closest('a')) return;
@@ -251,13 +248,12 @@
     }
     function renderSide() {
       const side = $('side');
-      const foot = '<div class="foot">Only includes bars with tasting notes printed on the wrapper; for the IICCT course-kit bars, my own IICCT profile (blob size = intensity 1–5). Notes with no point on the map are left out.</div>';
-      if (focusBar) { renderRelated(side, foot); return; }
+      if (focusBar) { renderRelated(side); return; }
       const list = barsFor(selected).sort((x, y) => y.copies - x.copies || x.r['Brand'].localeCompare(y.r['Brand']));
       const title = selName() || 'All flavors';
       side.innerHTML = '<h2>' + esc(title) + '</h2>' +
         '<div class="sub">' + list.length + (list.length === 1 ? ' bar' : ' bars') + '</div>' +
-        list.map((b, k) => barCard(b, selected && selected.node != null ? title : null, k)).join('') + foot;
+        list.map((b, k) => barCard(b, selected && selected.node != null ? title : null, k)).join('');
       side.querySelectorAll('.pick').forEach(el => el.onclick = e => {
         if (e.target.closest('a')) return;
         focusBar = list[+el.dataset.k]; previewBar = null; syncUrl(); render();
