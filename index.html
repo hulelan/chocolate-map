@@ -495,9 +495,10 @@
         const open = fileBy === 'copies' || expanded.has(fileBy + '|' + name);
         if (fileBy !== 'copies' && list.length > PER_GROUP) {
           const more = document.createElement('a'); more.href = '#'; more.setAttribute('role', 'button');
-          more.textContent = open ? 'Show fewer' : 'All ' + list.length + ' bars →';
+          more.textContent = open ? 'Show fewer' : String(list.length - PER_GROUP);
+          more.setAttribute('aria-label', open ? 'Show fewer bars in ' + name : 'Show all ' + list.length + ' bars in ' + name);
           more.onclick = e => { e.preventDefault(); const k = fileBy + '|' + name; expanded.has(k) ? expanded.delete(k) : expanded.add(k); render(); };
-          h.appendChild(more);
+          h2.append(' ', more);
         }
         const grid = document.createElement('div'); grid.className = 'tiles';
         for (const r of open ? list : list.slice(0, PER_GROUP)) grid.appendChild(tile(r));

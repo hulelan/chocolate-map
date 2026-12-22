@@ -13,7 +13,7 @@ Live at https://cacaomap.com
 
 ## Collection (`index.html`, the home page)
 
-Opens on the **wall**: one tile per bar (wrapper photo, name, maker · cacao % · copies as `3x`, tasting notes), grouped by the "Filed by" select: origin country (no merging; bars with no country go under "Origin not stated", blends under "Blends and multiple origins"), maker, flavor family, or one list by most copies. Each group shows 8 bars; "All N bars →" expands it in place. Flavor family is the Flavor Profile quadrant (or the Chocolatey centre) most of a bar's notes fall in, using the same matcher as that page (`flavours.js`); a tie goes to the family of the note listed first. The heading's intro paragraph is still a TODO. The Wall / Table switch keeps the search and filters; `?view=table` and `?by=maker|family|copies` set them from a link.
+Opens on the **wall**: one tile per bar (wrapper photo, name, maker · cacao % · copies as `3x`, tasting notes), grouped by the "Filed by" select: origin country (no merging; bars with no country go under "Origin not stated", blends under "Blends and multiple origins"), maker, flavor family, or one list by most copies. Each group shows 8 bars; a linked remaining count beside the group name expands it in place, and "Show fewer" collapses it. Flavor family is the Flavor Profile quadrant (or the Chocolatey centre) most of a bar's notes fall in, using the same matcher as that page (`flavours.js`); a tie goes to the family of the note listed first. The Wall / Table switch keeps the search and filters; `?view=table` and `?by=maker|family|copies` set them from a link.
 
 ### Table view
 
