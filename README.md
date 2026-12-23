@@ -33,7 +33,7 @@ A bubble-and-line graph of what the IICCT Level 2 course said about chocolate ma
 
 ## Favorites and black and white
 
-Favorites are single bars, listed in `FAVORITE_BARS` (♥; `FAVORITE_BRANDS` (★) is kept but empty) in `index.html` and `flavour-map.html`. When a bar has several copies, the first one in the spreadsheet supplies the photos shown by default. The black-and-white version is `bw.css`, switched by `theme.js` and remembered per browser (`?bw=1` / `?bw=0` force it on / off; black and white is the default). It changes the page around the map and the wheel, which both stay in color.
+Favorites are single bars, listed in `FAVORITE_BARS` (♥; `FAVORITE_BRANDS` (★) is kept but empty) in `index.html` and `flavour-map.html`. My brand preference order is `BRAND_ORDER` in `index.html` (best first): it orders the maker groups on the wall ("Filed by → Maker") and the Brand values in the table's Brand filter menu; brands not listed follow, by number of bars then name. When a bar has several copies, the first one in the spreadsheet supplies the photos shown by default. The black-and-white version is `bw.css`, switched by `theme.js` and remembered per browser (`?bw=1` / `?bw=0` force it on / off; black and white is the default). It changes the page around the map and the wheel, which both stay in color.
 
 ## Updating the collection
 

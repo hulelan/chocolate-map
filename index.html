@@ -218,6 +218,19 @@
     ]);
     const isFavBar = r => FAVORITE_BARS.has(r['Brand'] + '|' + r['Bar name']);
 
+    // My brand preference, best first: used for the maker groups on the wall and the Brand filter menu.
+    // Brands not listed sort after these (by number of bars, then name).
+    const BRAND_ORDER = [
+      'Castronovo Chocolate', 'Qantu', 'Domori', 'Spinnaker Chocolate', 'Soma Chocolatemaker',
+      'Idilio Origins', 'Dick Taylor Craft Chocolate', 'Cacaosuyo', 'Eigen Chocolate',
+      'Dandelion Chocolate', 'Fossa Chocolate', 'Friis-Holm', 'Potomac Chocolate', 'Nibbo',
+      'Goodnow Farms Chocolate', 'Fruition Chocolate Works', 'Boho Chocolate', 'Owen Camille',
+      'Ara Chocolat', 'Puchero', 'Christopher Elbow', 'Michel Cluizel', 'Argencove',
+      'Ritual Chocolate', 'Bonnat'
+    ];
+    const BRAND_RANK = new Map(BRAND_ORDER.map((b, i) => [b, i]));
+    const brandRank = b => BRAND_RANK.has(b) ? BRAND_RANK.get(b) : Infinity;
+
     const isTried = r => r['Status'] === 'Tried once';   // tasted once (course kit), not in the collection
 
     // [field, label, default-visible, kind]
@@ -373,7 +386,8 @@
       const counts = new Map();
       for (const r of base) { const v = String(val(r, key)); counts.set(v, (counts.get(v) || 0) + 1); }
       const col = COLUMNS.find(c => c[0] === key);
-      const values = [...counts.keys()].sort((a, b) => col && col[3] === 'num' ? (numeric(a) || 0) - (numeric(b) || 0) : a.localeCompare(b, undefined, { sensitivity: 'base' }));
+      const values = [...counts.keys()].sort((a, b) => col && col[3] === 'num' ? (numeric(a) || 0) - (numeric(b) || 0) :
+        key === 'Brand' ? brandRank(a) - brandRank(b) || a.localeCompare(b, undefined, { sensitivity: 'base' }) : a.localeCompare(b, undefined, { sensitivity: 'base' }));
       const checked = new Set(saved ? [...saved] : values);
       menu.innerHTML =
         '<div class="row"><button class="btn" data-s="1">Sort A→Z</button><button class="btn" data-s="-1">Sort Z→A</button></div>' +
@@ -486,7 +500,9 @@
         const g = new Map();
         for (const r of rows) { const k = groupOf(r); if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
         groups = [...g.entries()].map(([k, list]) => [k, list.sort(byCopies)])
-          .sort((x, y) => LAST.has(x[0]) - LAST.has(y[0]) || y[1].length - x[1].length || x[0].localeCompare(y[0]));
+          .sort((x, y) => LAST.has(x[0]) - LAST.has(y[0]) ||
+            (fileBy === 'maker' ? brandRank(x[0]) - brandRank(y[0]) || 0 : 0) ||
+            y[1].length - x[1].length || x[0].localeCompare(y[0]));
       }
       for (const [name, list] of groups) {
         const sec = document.createElement('section'); sec.className = 'group';
